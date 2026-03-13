@@ -1,0 +1,36 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * SelfHosted SMS for Magento 2 - Default Configuration
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <apitosms>
+            <api>
+                <token></token>
+            </api>
+            <notifications>
+                <enabled>1</enabled>
+                <order_statuses>processing,complete</order_statuses>
+            </notifications>
+            <templates>
+                <pending>Hi {customer_name}, your order #{order_increment_id} has been received. Thank you for shopping with {shop_name}!</pending>
+                <processing>Hi {customer_name}, your order #{order_increment_id} is now being processed. Thank you for shopping with {shop_name}!</processing>
+                <complete>Hi {customer_name}, your order #{order_increment_id} has been completed. Thank you for shopping with {shop_name}!</complete>
+                <shipped>Hi {customer_name}, your order #{order_increment_id} has been shipped! Track your package at: {tracking_number}</shipped>
+                <holded>Hi {customer_name}, your order #{order_increment_id} is on hold. Please contact us for more information.</holded>
+                <canceled>Hi {customer_name}, your order #{order_increment_id} has been cancelled. If you have questions, please contact us.</canceled>
+                <closed>Hi {customer_name}, your order #{order_increment_id} has been refunded. The refund will appear in your account shortly.</closed>
+            </templates>
+            <admin>
+                <enabled>0</enabled>
+                <phone></phone>
+            </admin>
+            <advanced>
+                <debug>0</debug>
+                <log_retention>30</log_retention>
+            </advanced>
+        </apitosms>
+    </default>
+</config>

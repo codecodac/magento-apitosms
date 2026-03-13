@@ -1,0 +1,132 @@
+<?php
+/**
+ * SelfHosted SMS for Magento 2 - Send SMS Form Template
+ *
+ * @var \Magento\Backend\Block\Template $block
+ */
+?>
+<div class="selfhostedsms-send-container">
+    <form id="selfhostedsms_send_form" class="admin__fieldset">
+        <div class="admin__field">
+            <label class="admin__field-label" for="sms_phone">
+                <span><?= $block->escapeHtml(__('Phone Number')) ?></span>
+            </label>
+            <div class="admin__field-control">
+                <input type="text" id="sms_phone" name="phone" class="admin__control-text" placeholder="+1234567890" required>
+                <p class="admin__field-note"><?= $block->escapeHtml(__('Enter phone number with country code (e.g., +40712345678)')) ?></p>
+            </div>
+        </div>
+
+        <div class="admin__field">
+            <label class="admin__field-label" for="sms_message">
+                <span><?= $block->escapeHtml(__('Message')) ?></span>
+            </label>
+            <div class="admin__field-control">
+                <textarea id="sms_message" name="message" class="admin__control-textarea" rows="5" maxlength="1000" required></textarea>
+                <p class="admin__field-note">
+                    <span id="char_count">0</span>/1000 <?= $block->escapeHtml(__('characters')) ?>
+                </p>
+            </div>
+        </div>
+
+        <div class="admin__field">
+            <div class="admin__field-control">
+                <button type="submit" class="action-primary" id="send_sms_btn">
+                    <span><?= $block->escapeHtml(__('Send SMS')) ?></span>
+                </button>
+            </div>
+        </div>
+
+        <div id="send_result" class="message" style="display: none;"></div>
+    </form>
+</div>
+
+<script type="text/javascript">
+    require(['jquery', 'mage/translate'], function($, $t) {
+        // Character counter
+        $('#sms_message').on('input', function() {
+            $('#char_count').text($(this).val().length);
+        });
+
+        // Form submission
+        $('#selfhostedsms_send_form').on('submit', function(e) {
+            e.preventDefault();
+
+            var $btn = $('#send_sms_btn');
+            var $result = $('#send_result');
+            var phone = $('#sms_phone').val();
+            var message = $('#sms_message').val();
+
+            if (!phone || !message) {
+                $result.removeClass('message-success').addClass('message-error')
+                    .text($t('Please fill in all fields.')).show();
+                return;
+            }
+
+            $btn.prop('disabled', true).text($t('Sending...'));
+            $result.hide();
+
+            $.ajax({
+                url: '<?= $block->escapeUrl($block->getUrl('selfhostedsms/sms/sendPost')) ?>',
+                type: 'POST',
+                data: {
+                    phone: phone,
+                    message: message,
+                    form_key: FORM_KEY
+                },
+                dataType: 'json',
+                success: function(response) {
+                    if (response.success) {
+                        $result.removeClass('message-error').addClass('message-success')
+                            .text(response.message).show();
+                        $('#sms_phone').val('');
+                        $('#sms_message').val('');
+                        $('#char_count').text('0');
+                    } else {
+                        $result.removeClass('message-success').addClass('message-error')
+                            .text(response.message).show();
+                    }
+                },
+                error: function() {
+                    $result.removeClass('message-success').addClass('message-error')
+                        .text($t('An error occurred. Please try again.')).show();
+                },
+                complete: function() {
+                    $btn.prop('disabled', false).text($t('Send SMS'));
+                }
+            });
+        });
+    });
+</script>
+
+<style>
+    .selfhostedsms-send-container {
+        max-width: 600px;
+        background: #fff;
+        padding: 20px;
+        border-radius: 4px;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+    .selfhostedsms-send-container .admin__field {
+        margin-bottom: 20px;
+    }
+    .selfhostedsms-send-container .admin__control-text,
+    .selfhostedsms-send-container .admin__control-textarea {
+        width: 100%;
+    }
+    #send_result {
+        margin-top: 15px;
+        padding: 10px 15px;
+        border-radius: 4px;
+    }
+    #send_result.message-success {
+        background: #e6f4ea;
+        border: 1px solid #34a853;
+        color: #155724;
+    }
+    #send_result.message-error {
+        background: #f8d7da;
+        border: 1px solid #dc3545;
+        color: #721c24;
+    }
+</style>

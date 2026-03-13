@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * SelfHosted SMS for Magento 2 - Database Schema
+ */
+-->
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="apitosms_log" resource="default" engine="innodb" comment="SelfHosted SMS Log">
+        <column xsi:type="int" name="log_id" unsigned="true" nullable="false" identity="true" comment="Log ID"/>
+        <column xsi:type="varchar" name="phone" nullable="false" length="20" comment="Phone Number"/>
+        <column xsi:type="text" name="message" nullable="false" comment="SMS Message"/>
+        <column xsi:type="varchar" name="status" nullable="false" length="20" default="queued" comment="Status"/>
+        <column xsi:type="varchar" name="message_hash" nullable="true" length="64" comment="Message Hash"/>
+        <column xsi:type="int" name="order_id" unsigned="true" nullable="true" comment="Order ID"/>
+        <column xsi:type="int" name="customer_id" unsigned="true" nullable="true" comment="Customer ID"/>
+        <column xsi:type="text" name="error_message" nullable="true" comment="Error Message"/>
+        <column xsi:type="timestamp" name="created_at" nullable="false" default="CURRENT_TIMESTAMP" comment="Created At"/>
+        <column xsi:type="timestamp" name="updated_at" nullable="false" default="CURRENT_TIMESTAMP" on_update="true" comment="Updated At"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="log_id"/>
+        </constraint>
+        <index referenceId="SELFHOSTEDSMS_LOG_PHONE" indexType="btree">
+            <column name="phone"/>
+        </index>
+        <index referenceId="SELFHOSTEDSMS_LOG_STATUS" indexType="btree">
+            <column name="status"/>
+        </index>
+        <index referenceId="SELFHOSTEDSMS_LOG_ORDER_ID" indexType="btree">
+            <column name="order_id"/>
+        </index>
+        <index referenceId="SELFHOSTEDSMS_LOG_CREATED_AT" indexType="btree">
+            <column name="created_at"/>
+        </index>
+    </table>
+</schema>

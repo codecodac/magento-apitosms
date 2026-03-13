@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * SelfHosted SMS for Magento 2 - Send SMS Layout
+ */
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <update handle="styles"/>
+    <head>
+        <css src="ApiToSMS_SMS::css/admin.css"/>
+        <script src="ApiToSMS_SMS::js/admin.js"/>
+    </head>
+    <body>
+        <referenceContainer name="content">
+            <block class="Magento\Backend\Block\Template" name="apitosms_send_form" template="ApiToSMS_SMS::send.phtml"/>
+        </referenceContainer>
+    </body>
+</page>

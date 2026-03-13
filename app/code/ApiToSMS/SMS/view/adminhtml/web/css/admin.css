@@ -1,0 +1,123 @@
+/**
+ * SelfHosted SMS for Magento 2 - Admin Styles
+ */
+
+/* SMS Log Grid */
+.apitosms-log-grid .status-queued {
+    color: #856404;
+    background-color: #fff3cd;
+    padding: 2px 8px;
+    border-radius: 3px;
+}
+
+.apitosms-log-grid .status-sent {
+    color: #0c5460;
+    background-color: #d1ecf1;
+    padding: 2px 8px;
+    border-radius: 3px;
+}
+
+.apitosms-log-grid .status-delivered {
+    color: #155724;
+    background-color: #d4edda;
+    padding: 2px 8px;
+    border-radius: 3px;
+}
+
+.apitosms-log-grid .status-failed {
+    color: #721c24;
+    background-color: #f8d7da;
+    padding: 2px 8px;
+    border-radius: 3px;
+}
+
+/* Order SMS Panel */
+.apitosms-order-panel {
+    margin-top: 20px;
+    padding: 15px;
+    background: #f8f9fa;
+    border: 1px solid #dee2e6;
+    border-radius: 4px;
+}
+
+.apitosms-order-panel h3 {
+    margin-top: 0;
+    margin-bottom: 15px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.apitosms-order-panel .sms-history {
+    margin-top: 15px;
+}
+
+.apitosms-order-panel .sms-history-item {
+    padding: 10px;
+    background: #fff;
+    border: 1px solid #e9ecef;
+    border-radius: 3px;
+    margin-bottom: 10px;
+}
+
+.apitosms-order-panel .sms-history-item:last-child {
+    margin-bottom: 0;
+}
+
+.apitosms-order-panel .sms-history-meta {
+    font-size: 12px;
+    color: #6c757d;
+    margin-bottom: 5px;
+}
+
+.apitosms-order-panel .sms-history-message {
+    font-size: 14px;
+}
+
+/* Send SMS Form */
+.apitosms-send-form {
+    max-width: 500px;
+}
+
+.apitosms-send-form .form-group {
+    margin-bottom: 15px;
+}
+
+.apitosms-send-form label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+}
+
+.apitosms-send-form input[type="text"],
+.apitosms-send-form textarea {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid #ced4da;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.apitosms-send-form textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.apitosms-send-form .char-counter {
+    font-size: 12px;
+    color: #6c757d;
+    text-align: right;
+    margin-top: 5px;
+}
+
+/* Configuration Page */
+.apitosms-config-note {
+    padding: 15px;
+    background: #e7f3ff;
+    border-left: 4px solid #007bff;
+    margin-bottom: 20px;
+}
+
+.apitosms-config-note a {
+    color: #007bff;
+    text-decoration: underline;
+}

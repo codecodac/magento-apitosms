@@ -1,0 +1,45 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * SelfHosted SMS for Magento 2 - Dependency Injection
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <!-- Logger -->
+    <type name="ApiToSMS\SMS\Model\Logger">
+        <arguments>
+            <argument name="name" xsi:type="string">apitosms</argument>
+            <argument name="handlers" xsi:type="array">
+                <item name="system" xsi:type="object">ApiToSMS\SMS\Model\Logger\Handler</item>
+            </argument>
+        </arguments>
+    </type>
+
+    <!-- Virtual Logger Handler -->
+    <virtualType name="ApiToSMS\SMS\Model\Logger\Handler" type="Magento\Framework\Logger\Handler\Base">
+        <arguments>
+            <argument name="fileName" xsi:type="string">/var/log/apitosms.log</argument>
+        </arguments>
+    </virtualType>
+
+    <!-- Preferences -->
+    <preference for="ApiToSMS\SMS\Api\ApiClientInterface" type="ApiToSMS\SMS\Model\ApiClient"/>
+    <preference for="ApiToSMS\SMS\Api\ConfigInterface" type="ApiToSMS\SMS\Model\Config"/>
+
+    <!-- UI Component Data Provider -->
+    <type name="Magento\Framework\View\Element\UiComponent\DataProvider\CollectionFactory">
+        <arguments>
+            <argument name="collections" xsi:type="array">
+                <item name="apitosms_sms_log_listing_data_source" xsi:type="string">ApiToSMS\SMS\Model\ResourceModel\SmsLog\Grid\Collection</item>
+            </argument>
+        </arguments>
+    </type>
+
+    <!-- Grid Collection -->
+    <virtualType name="ApiToSMS\SMS\Model\ResourceModel\SmsLog\Grid\Collection" type="Magento\Framework\View\Element\UiComponent\DataProvider\SearchResult">
+        <arguments>
+            <argument name="mainTable" xsi:type="string">apitosms_log</argument>
+            <argument name="resourceModel" xsi:type="string">ApiToSMS\SMS\Model\ResourceModel\SmsLog</argument>
+        </arguments>
+    </virtualType>
+</config>

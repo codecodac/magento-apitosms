@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * SelfHosted SMS for Magento 2 - Events Configuration
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Event/etc/events.xsd">
+    <!-- Order status change -->
+    <event name="sales_order_save_after">
+        <observer name="apitosms_order_status_change" instance="ApiToSMS\SMS\Observer\OrderStatusChange"/>
+    </event>
+
+    <!-- New order placed -->
+    <event name="sales_order_place_after">
+        <observer name="apitosms_new_order" instance="ApiToSMS\SMS\Observer\NewOrder"/>
+    </event>
+
+    <!-- Shipment tracking added -->
+    <event name="sales_order_shipment_track_save_after">
+        <observer name="apitosms_shipment_tracking" instance="ApiToSMS\SMS\Observer\ShipmentTracking"/>
+    </event>
+</config>

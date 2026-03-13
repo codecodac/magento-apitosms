@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * SelfHosted SMS for Magento 2 - ACL
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Acl/etc/acl.xsd">
+    <acl>
+        <resources>
+            <resource id="Magento_Backend::admin">
+                <resource id="ApiToSMS_SMS::main" title="SelfHosted SMS" translate="title" sortOrder="100">
+                    <resource id="ApiToSMS_SMS::log" title="SMS Log" translate="title" sortOrder="10"/>
+                    <resource id="ApiToSMS_SMS::send" title="Send SMS" translate="title" sortOrder="20"/>
+                    <resource id="ApiToSMS_SMS::config" title="Configuration" translate="title" sortOrder="30"/>
+                </resource>
+            </resource>
+        </resources>
+    </acl>
+</config>

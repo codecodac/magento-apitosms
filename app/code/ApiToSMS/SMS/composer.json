@@ -1,0 +1,32 @@
+{
+    "name": "apitosms/module-sms",
+    "description": "SelfHosted SMS for Magento 2 - Send SMS notifications using your own Android phone",
+    "type": "magento2-module",
+    "version": "1.0.0",
+    "license": "OSL-3.0",
+    "authors": [
+        {
+            "name": "ApiToSMS",
+            "email": "support@apitosms.com",
+            "homepage": "https://apitosms.com"
+        }
+    ],
+    "require": {
+        "php": "^7.4|^8.0|^8.1|^8.2",
+        "magento/framework": "^103.0",
+        "magento/module-sales": "^103.0",
+        "magento/module-customer": "^103.0",
+        "magento/module-backend": "^102.0",
+        "magento/module-config": "^101.0",
+        "magento/module-store": "^101.0",
+        "magento/module-ui": "^101.0"
+    },
+    "autoload": {
+        "files": [
+            "registration.php"
+        ],
+        "psr-4": {
+            "ApiToSMS\\SMS\\": ""
+        }
+    }
+}

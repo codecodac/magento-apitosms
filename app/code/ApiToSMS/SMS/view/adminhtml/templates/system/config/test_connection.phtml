@@ -1,0 +1,64 @@
+<?php
+/**
+ * SelfHosted SMS for Magento 2 - Test Connection Button Template
+ *
+ * @var \SelfHostedSMS\SMS\Block\Adminhtml\System\Config\TestConnection $block
+ */
+?>
+<div class="selfhostedsms-test-connection">
+    <?= $block->getButtonHtml() ?>
+    <span id="selfhostedsms_test_result" class="selfhostedsms-result"></span>
+</div>
+
+<script type="text/javascript">
+    require(['jquery', 'mage/translate'], function($, $t) {
+        $('#selfhostedsms_test_connection').on('click', function() {
+            var $button = $(this);
+            var $result = $('#selfhostedsms_test_result');
+            var token = $('#selfhostedsms_api_token').val();
+
+            $button.prop('disabled', true);
+            $result.removeClass('success error').text($t('Testing connection...'));
+
+            $.ajax({
+                url: '<?= $block->escapeUrl($block->getAjaxUrl()) ?>',
+                type: 'POST',
+                data: {
+                    token: token,
+                    form_key: FORM_KEY
+                },
+                dataType: 'json',
+                success: function(response) {
+                    if (response.success) {
+                        $result.addClass('success').text(response.message);
+                    } else {
+                        $result.addClass('error').text(response.message);
+                    }
+                },
+                error: function() {
+                    $result.addClass('error').text($t('Connection error. Please try again.'));
+                },
+                complete: function() {
+                    $button.prop('disabled', false);
+                }
+            });
+        });
+    });
+</script>
+
+<style>
+    .selfhostedsms-test-connection {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+    }
+    .selfhostedsms-result {
+        font-weight: 600;
+    }
+    .selfhostedsms-result.success {
+        color: #006400;
+    }
+    .selfhostedsms-result.error {
+        color: #dc3545;
+    }
+</style>

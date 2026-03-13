@@ -1,0 +1,43 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * SelfHosted SMS for Magento 2 - Admin Menu
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+    <menu>
+        <add id="ApiToSMS_SMS::main"
+             title="SelfHosted SMS"
+             translate="title"
+             module="ApiToSMS_SMS"
+             sortOrder="100"
+             resource="ApiToSMS_SMS::main"/>
+
+        <add id="ApiToSMS_SMS::log"
+             title="SMS Log"
+             translate="title"
+             module="ApiToSMS_SMS"
+             sortOrder="10"
+             parent="ApiToSMS_SMS::main"
+             action="apitosms/sms/log"
+             resource="ApiToSMS_SMS::log"/>
+
+        <add id="ApiToSMS_SMS::send"
+             title="Send SMS"
+             translate="title"
+             module="ApiToSMS_SMS"
+             sortOrder="20"
+             parent="ApiToSMS_SMS::main"
+             action="apitosms/sms/send"
+             resource="ApiToSMS_SMS::send"/>
+
+        <add id="ApiToSMS_SMS::config"
+             title="Configuration"
+             translate="title"
+             module="ApiToSMS_SMS"
+             sortOrder="30"
+             parent="ApiToSMS_SMS::main"
+             action="adminhtml/system_config/edit/section/apitosms"
+             resource="ApiToSMS_SMS::config"/>
+    </menu>
+</config>
